@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحانات الديناميكا الحرارية - Thermodynamics Exams</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #263349;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-bg: rgba(56, 189, 248, 0.12);
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.14);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --warning: #f59e0b;
+    --warning-bg: rgba(245, 158, 11, 0.14);
+    --purple: #a855f7;
+    --purple-bg: rgba(168, 85, 247, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  header h1 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .stat-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .stat-pill strong { color: var(--text); }
+  .container {
+    max-width: 920px;
+    margin: 20px auto;
+    padding: 0 14px;
+  }
+  .tabs-wrapper {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    background: var(--card);
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: var(--card-hover); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #0f172a;
+    border-color: var(--primary);
+  }
+  .tab-btn.wrong-tab {
+    border-color: var(--danger);
+    color: #fca5a5;
+  }
+  .tab-btn.wrong-tab.active {
+    background: var(--danger);
+    color: #fff;
+  }
+  .tab-btn.wrong2-tab {
+    border-color: var(--purple);
+    color: #d8b4fe;
+  }
+  .tab-btn.wrong2-tab.active {
+    background: var(--purple);
+    color: #fff;
+  }
+  .badge {
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+  }
+  .exam-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .exam-header h2 { font-size: 1.2rem; color: var(--primary); }
+  .exam-header p { font-size: 0.88rem; color: var(--muted); }
+  .reset-btn {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .reset-btn:hover { background: rgba(239, 68, 68, 0.28); }
+  .section-title {
+    margin: 22px 0 12px;
+    padding: 8px 14px;
+    background: var(--primary-bg);
+    border-right: 4px solid var(--primary);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .q-card.solved-correct { border-color: rgba(34, 197, 94, 0.5); }
+  .q-card.solved-wrong { border-color: rgba(239, 68, 68, 0.5); }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .q-tag {
+    background: rgba(255,255,255,0.06);
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .q-text {
+    direction: ltr;
+    text-align: left;
+    font-size: 1.03rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #f8fafc;
+    white-space: pre-line;
+  }
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    direction: ltr;
+    text-align: left;
+  }
+  .opt-btn {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.96rem;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #86efac;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #fca5a5;
+  }
+  .feedback-box {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #dcfce7;
+  }
+  .feedback-box.bad {
+    background: var(--danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fee2e2;
+  }
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+    font-size: 0.98rem;
+  }
+  .essay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .reveal-btn {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .reveal-btn:hover {
+    background: var(--primary);
+    color: #0f172a;
+  }
+  .reveal-btn.opened {
+    background: var(--success-bg);
+    color: #86efac;
+    border-color: var(--success);
+  }
+  .essay-panel {
+    margin-top: 10px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .essay-panel.show { display: block; }
+  .essay-panel .en-math {
+    direction: ltr;
+    text-align: left;
+    background: rgba(255,255,255,0.04);
+    padding: 8px 11px;
+    border-radius: 7px;
+    margin-top: 6px;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    white-space: pre-line;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+  }
+  .ltr-inline { direction: ltr; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>بنك امتحانات الديناميكا الحرارية التفاعلي (Thermodynamics)</h1>
+  <div class="stats-bar" id="statsBar"></div>
+</header>
+
+<div class="container">
+  <div class="tabs-wrapper" id="tabsBar"></div>
+  <div id="mainContent"></div>
+</div>
+
+<script>
+const EXAMS = [
+  {
+    id: "exam1",
+    title: "1) Midterm Exam 2023 (نموذج 1)",
+    subtitle: "أسئلة صح وخطأ مع التصحيح + أكمل (مقالي)",
+    questions: [
+      {
+        id: "e1_q1",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "1. In isothermal process there is no heat gained or lost.",
+        correctIndex: 1,
+        whyCorrect: "فعلاً العبارة خاطئة (False)؛ لأن العملية الأيزوثيرمية (Isothermal) يكون فيها درجة الحرارة ثابتة (ΔT = 0) وبالتالي ΔU = 0 للغاز المثالي، فتكون الحرارة الممتصة أو المفقودة مساوية للشغل (q = -w) وليست صفراً. أما العملية التي لا يحدث فيها تبادل حراري (q = 0) فهي العملية الأديباتية (Adiabatic).",
+        whyWrong: "خطأ! في العملية الأيزوثيرمية (Isothermal) درجة الحرارة هي التي تبقى ثابتة (ΔT = 0) ويحدث تبادل حراري (q = -w) للحفاظ على ثبات الحرارة. عدم فقد أو اكتساب حرارة (q = 0) يخص العملية الأديباتية (Adiabatic)."
+      },
+      {
+        id: "e1_q2",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "2. Inversion temperature is the temp. at which μ_JT changes its sign/value.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! درجة حرارة الانقلاب (Inversion Temperature) هي الدرجة التي ينعدم عندها معامل جول-طومسون (μ_JT = 0) ويغيّر عندها إشارته من التبريد (+μ_JT) إلى التسخين (-μ_JT) أو العكس.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن درجة حرارة الانقلاب هي بالفعل الدرجة الفاصلة التي يغيّر عندها معامل جول-طومسون إشارته وقيمته (حيث يمر بالصفر)."
+      },
+      {
+        id: "e1_q3",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "3. The process at which the heat content of the system unchanged is called Isoenthalpic process.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! المحتوى الحراري للنظام هو الإنثالبي (Enthalpy, H)، وبالتالي العملية التي يظل فيها المحتوى الحراري ثابتاً (ΔH = 0) تُسمى عملية أيزوإنثالبية (Isoenthalpic process) مثل تمدد جول-طومسون.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن المحتوى الحراري هو الإنثالبي (H)، وثباته يعني ΔH = 0 وهو تعريف العملية الـ Isoenthalpic."
+      },
+      {
+        id: "e1_q4",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "4. Joule-Thomson coefficient measures the deviation from ideal behavior.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! معامل جول-طومسون (μ_JT) للغاز المثالي يساوي صفراً دائماً لأن قوى التجاذب والتنافر بين جزيئاته منعدمة، لذا أي قيمة موجبة أو سالبة له تقيس مدى حيود الغاز الحقيقي عن السلوك المثالي.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن μ_JT = 0 للغاز المثالي، وقيمته غير الصفرية في الغازات الحقيقية تعبر عن قوى التجاذب والتنافر (الحيود عن المثالية)."
+      },
+      {
+        id: "e1_q5",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "5. The heat capacity at constant pressure is equal to the rate change of internal energy with temp.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! السعة الحرارية عند ثبوت الضغط (Cp) تساوي معدل تغير الإنثالبي (Enthalpy, H) بالنسبة لدرجة الحرارة (∂H/∂T)_P، أما معدل تغير الطاقة الداخلية (U) مع الحرارة فهو السعة الحرارية عند ثبوت الحجم (Cv).",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ لأن معدل تغير الطاقة الداخلية (U) مع الحرارة هو Cv (عند ثبوت الحجم)، بينما Cp تساوي معدل تغير الإنثالبي (H) مع درجة الحرارة."
+      },
+      {
+        id: "e1_q6",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "6. Internal energy is an intensive property.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! الطاقة الداخلية (U) خاصية شمولية (Extensive property) لأنها تعتمد على كمية المادة وعدد المولات الموجودة في النظام.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ الطاقة الداخلية (U) خاصية شمولية (Extensive) تتضاعف بزيادة كمية المادة، وليست خاصية نوعية (Intensive)."
+      },
+      {
+        id: "e1_q7",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "7. The internal energy change of ideal system is zero for reversible isothermal process.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! الطاقة الداخلية للغاز المثالي دالة في درجة الحرارة فقط، وبما أن العملية أيزوثيرمية (ΔT = 0) فإن التغير في الطاقة الداخلية يساوي صفراً (ΔU = 0).",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن طاقة الغاز المثالي تعتمد على درجة الحرارة فقط، ومع ثبات الحرارة (Isothermal) يكون ΔU = 0."
+      },
+      {
+        id: "e1_q8",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "8. For adiabatic change the temperature is constant.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! في التغير الأديباتي (Adiabatic) كمية الحرارة المتبادلة هي التي تساوي صفراً (q = 0)، أما درجة الحرارة فتتغير (تقل عند التمدد وتزيد عند الانضغاط) لأن ΔU = w.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ في العملية الأديباتية q = 0 (لا يوجد تبادل حراري)، ودرجة الحرارة ليست ثابتة بل تتغير نتيجة الشغل المبذول."
+      },
+      {
+        id: "e1_q9",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "9. For reversible change the work done by the system is maximum.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! في العملية العكوسة (Reversible) يكون الضغط الخارجي مساوياً تقريباً لضغط الغاز في كل لحظة، مما يعطي أقصى شغل ممكن يبذله النظام (W_rev > W_irrev كقيمة مطلقة).",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ الشغل المبذول بواسطة النظام يصل لأقصى قيمة له في المسار العكوس (Reversible) مقارنة بالمسار غير العكوس."
+      },
+      {
+        id: "e1_q10",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "10. The Heat enthalpy is an extensive property that depends on the path of change.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! الجزء الأول صحيح وهو أن الإنثالبي خاصية شمولية (Extensive)، لكن الجزء الثاني خطأ لأن الإنثالبي دالة حالة (State function) لا تعتمد على المسار وإنما على الحالة الابتدائية والنهائية فقط.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ الإنثالبي دالة حالة (State function) لا تعتمد على مسار التغير (Path independent)، وليس دالة مسار."
+      },
+      {
+        id: "e1_q11",
+        section: "2) Complete the following (أسئلة مقالية / أكمل)",
+        type: "essay",
+        text: "2) Complete the following:\n(i) Enthalpy is defined as ..................\n(ii) The first law of thermodynamics is ..................\n(iii) The intensive property is ..................\n(iv) Isochoric process is ..................",
+        reveals: [
+          {
+            label: "إظهار تعريف الإنثالبي (i) Enthalpy",
+            ar: "الإنثالبي (المحتوى الحراري) هو دالة حالة ثيرموديناميكية تساوي مجموع الطاقة الداخلية للنظام وحاصل ضرب الضغط في الحجم.",
+            en: "Enthalpy (H) is a thermodynamic state function defined as the sum of the internal energy (U) and the product of pressure and volume: H = U + PV (or ΔH = ΔU + PΔV at constant pressure)."
+          },
+          {
+            label: "إظهار القانون الأول للديناميكا الحرارية (ii) First Law",
+            ar: "الطاقة الكلية للكون ثابتة (الطاقة لا تفنى ولا تُستحدث من عدم ولكن تتحول من صورة لأخرى)، ورياضياً التغير في الطاقة الداخلية يساوي مجموع الحرارة والشغل.",
+            en: "Energy of the universe is constant (energy can neither be created nor destroyed, only converted from one form to another). Mathematically: ΔU = q + w."
+          },
+          {
+            label: "إظهار تعريف الخاصية النوعية (iii) Intensive Property",
+            ar: "هي الخاصية الفيزيائية للنظام التي لا تعتمد على كمية المادة أو حجم النظام (مثل درجة الحرارة والضغط والكثافة).",
+            en: "An intensive property is a physical property of a system that does not depend on the amount of matter or size of the system (e.g., temperature, pressure, density)."
+          },
+          {
+            label: "إظهار تعريف العملية الأيزوكورية (iv) Isochoric Process",
+            ar: "هي العملية الثيرموديناميكية التي تتم عند ثبوت الحجم (ΔV = 0)، وبالتالي يكون الشغل المبذول مساوياً للصفر (w = 0) ويكون ΔU = q_v.",
+            en: "An isochoric process is a thermodynamic process that takes place at constant volume (ΔV = 0, w = 0, and ΔU = q_v)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "exam2",
+    title: "2) Midterm Exam 2023 (نموذج 2)",
+    subtitle: "نموذج بترتيب مختلف + سؤال مقارنة الضغط الأيزوثيرمي والأديباتي",
+    questions: [
+      {
+        id: "e2_q1",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "1. Joule-Thomson coefficient measures the deviation from ideal behavior.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! معامل جول-طومسون للغاز المثالي يساوي صفر، لذا وجود قيمة له يوضح حيود الغاز عن السلوك المثالي.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن معامل جول-طومسون يساوي صفراً في الغاز المثالي فقط."
+      },
+      {
+        id: "e2_q2",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "2. In isothermal process the final pressure is smaller than the adiabatic one.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! عند التمدد لنفس الحجم النهائي، ينخفض الضغط في العملية الأديباتية بمعدل أسرع (لأن PV^γ = const حيث γ > 1) وتنخفض درجة الحرارة أيضاً، لذلك الضغط النهائي في العملية الأيزوثيرمية أكبر (P_isothermal > P_adiabatic) وليس أصغر.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ في التمدد، منحنى الأديباتي أكثر انحداراً من الأيزوثيرمي، لذا يكون الضغط النهائي في العملية الأيزوثيرمية أكبر من الضغط النهائي في الأديباتية."
+      },
+      {
+        id: "e2_q3",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "3. Inversion temp. is the temp. at which μ_JT changes its value/sign.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! درجة حرارة الانقلاب هي التي ينعكس عندها تأثير جول-طومسون من تبريد إلى تسخين وتمر قيمة μ_JT بالصفر.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ درجة حرارة الانقلاب هي النقطة التي يغيّر عندها معامل جول-طومسون إشارته."
+      },
+      {
+        id: "e2_q4",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "4. The internal energy change of ideal system is zero for reversible isothermal process.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! للغاز المثالي ΔU = n Cv ΔT، وبما أن ΔT = 0 في العملية الأيزوثيرمية فإن ΔU = 0.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ الطاقة الداخلية للغاز المثالي تعتمد على درجة الحرارة فقط، وثباتها يعني ΔU = 0."
+      },
+      {
+        id: "e2_q5",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "5. The process at which the heat content of the system unchanged is called Isoenthalpic process.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! ثبات المحتوى الحراري (ΔH = 0) هو تعريف العملية الأيزوإنثالبية (Isoenthalpic).",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ لأن Heat content هو الإنثالبي H."
+      },
+      {
+        id: "e2_q6",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "6. The heat capacity at constant pressure is equal to the rate change of internal energy with temp.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! السعة الحرارية عند ثبوت الضغط Cp تساوي معدل تغير الإنثالبي H مع درجة الحرارة، وليس الطاقة الداخلية U.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ Cp = (∂H/∂T)_P أما Cv = (∂U/∂T)_V."
+      },
+      {
+        id: "e2_q7",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "7. Internal energy is an intensive property.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! الطاقة الداخلية خاصية شمولية (Extensive) تعتمد على كمية المادة.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ الطاقة الداخلية خاصية شمولية (Extensive)."
+      },
+      {
+        id: "e2_q8",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "8. For adiabatic change the temperature is constant.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! في العملية الأديباتية q = 0 بينما تتغير درجة الحرارة.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ درجة الحرارة تتغير في العملية الأديباتية لأن النظام معزول حرارياً."
+      },
+      {
+        id: "e2_q9",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "9. For reversible change the work done by the system is maximum.",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! المسار العكوس يعطي أكبر شغل ممكن يبذله النظام.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ الشغل في العملية العكوسة هو أقصى شغل (Maximum work)."
+      },
+      {
+        id: "e2_q10",
+        section: "1) State True or False (صواب أم خطأ)",
+        type: "tf",
+        text: "10. The Heat enthalpy is an extensive property that depends on the path of change.",
+        correctIndex: 1,
+        whyCorrect: "صحيح، العبارة خاطئة (False)! الإنثالبي دالة حالة لا تعتمد على المسار.",
+        whyWrong: "خطأ! العبارة غير صحيحة (False)؛ الإنثالبي دالة حالة (State function) مستقلة عن المسار."
+      },
+      {
+        id: "e2_q11",
+        section: "2) Complete the following (أسئلة مقالية / أكمل)",
+        type: "essay",
+        text: "2) Complete the following:\n(i) Enthalpy is defined as ..................\n(ii) The first law of thermodynamics is ..................\n(iii) The intensive property is ..................\n(iv) Isochoric process is ..................",
+        reveals: [
+          {
+            label: "إظهار تعريف الإنثالبي (i)",
+            ar: "هو دالة حالة تساوي مجموع الطاقة الداخلية وحاصل ضرب الضغط في الحجم.",
+            en: "H = U + PV (The heat content of a system at constant pressure)."
+          },
+          {
+            label: "إظهار القانون الأول (ii)",
+            ar: "طاقة الكون ثابتة، والتغير في الطاقة الداخلية يساوي الحرارة مضافاً إليها الشغل.",
+            en: "ΔU = q + w (Energy is conserved; total energy of the universe is constant)."
+          },
+          {
+            label: "إظهار الخاصية النوعية (iii)",
+            ar: "خاصية لا تعتمد على كمية المادة في النظام (مثل الحرارة والضغط).",
+            en: "A property independent of the amount of substance (e.g., T, P, density)."
+          },
+          {
+            label: "إظهار العملية الأيزوكورية (iv)",
+            ar: "عملية تحدث عند ثبوت الحجم (ΔV = 0).",
+            en: "A process occurring at constant volume (ΔV = 0, w = 0)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "exam3",
+    title: "3) Midterm 24-25 (نموذج اختيار من متعدد)",
+    subtitle: "10 أسئلة اختيار من متعدد على العمليات الثيرموديناميكية وجول-طومسون",
+    questions: [
+      {
+        id: "e3_q1",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "1- In cyclic process:",
+        options: ["A) ΔE = 0", "B) w = 0", "C) ΔS = 0", "D) ΔE and ΔS = 0"],
+        correctIndex: 3,
+        whyCorrect: "ممتاز! في العملية الدورية (Cyclic process) يعود النظام إلى نفس نقطة البداية تماماً، وبما أن الطاقة الداخلية (ΔE) والإنتروبيا (ΔS) دوال حالة (State functions) فإن التغير الصافي لهما يساوي صفراً (ΔE = 0 و ΔS = 0).",
+        whyWrong: "خطأ! في العملية الدورية يعود النظام لحالته الابتدائية، وبالتالي أي دالة حالة (مثل الطاقة الداخلية E والإنتروبيا S) يكون التغير فيها صفراً. الإجابة الأدق والأشمل هي (D) ΔE and ΔS = 0."
+      },
+      {
+        id: "e3_q2",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "2- If one mole of ideal gas expands adiabatically, what is the change of temperature and heat transfer?",
+        options: ["A) ΔT > 0, q > 0", "B) ΔT < 0, q = 0", "C) ΔT = 0, q = 0", "D) ΔT > 0, q < 0"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! بما أن التمدد أديباتي (Adiabatic) فلا يوجد انتقال حرارة (q = 0)، ولأن الغاز يتمدد يبذل شغلاً على حساب طاقته الداخلية فتقل درجة حرارته (ΔT < 0).",
+        whyWrong: "خطأ! في التمدد الأديباتي: أولاً كلمة adiabatically تعني q = 0، وثانياً التمدد يستهلك من الطاقة الداخلية للغاز فتبرد وتنخفض درجة حرارته (ΔT < 0). الإجابة الصحيحة هي (B)."
+      },
+      {
+        id: "e3_q3",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "3- In isothermal process:",
+        options: ["A) ΔT = 0", "B) dw = 0", "C) ΔV = 0", "D) q = 0"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! العملية الأيزوثيرمية (Isothermal) تعني ثبات درجة الحرارة طوال العملية، أي ΔT = 0.",
+        whyWrong: "خطأ! مقطع (Iso-thermal) يعني ثبات درجة الحرارة، وبالتالي ΔT = 0. الإجابة الصحيحة هي (A)."
+      },
+      {
+        id: "e3_q4",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "4- In adiabatic process the system:",
+        options: ["A) take heat from the surrounding", "B) exchange no heat with the surrounding", "C) give heat to the surrounding", "D) exchange heat with the surrounding"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! النظام في العملية الأديباتية معزول حرارياً ولا يتبادل أي حرارة مع الوسط المحيط (q = 0).",
+        whyWrong: "خطأ! تعريف العملية الأديباتية هو عدم وجود تبادل حراري بين النظام والوسط المحيط (q = 0). الإجابة الصحيحة هي (B)."
+      },
+      {
+        id: "e3_q5",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "5- For isothermal change:",
+        options: ["A) W_irrev > W_rev", "B) q_irrev > q_rev", "C) W_rev > W_irrev", "D) q_irrev = q_rev"],
+        correctIndex: 2,
+        whyCorrect: "صحيح! الشغل الناتج عن المسار العكوس (W_rev) دائماً أكبر من الشغل الناتج عن المسار غير العكوس (W_irrev).",
+        whyWrong: "خطأ! المسار العكوس (Reversible) يعطي أقصى شغل ممكن مقارنة بالمسار غير العكوس، لذلك W_rev > W_irrev. الإجابة الصحيحة هي (C)."
+      },
+      {
+        id: "e3_q6",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "6- Which of the following is not a state function?",
+        options: ["A) Enthalpy", "B) Work", "C) Internal Energy", "D) Entropy"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! الشغل (Work) والحرارة (Heat) هما دوال مسار (Path functions) يعتمدان على طريقة إجراء العملية وليسا دوال حالة.",
+        whyWrong: "خطأ! الإنثالبي والطاقة الداخلية والإنتروبيا كلها دوال حالة (State functions)، بينما الشغل (Work) دالة مسار. الإجابة الصحيحة هي (B)."
+      },
+      {
+        id: "e3_q7",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "7- Internal pressure for ideal gas is equal:",
+        options: ["A) 0", "B) < 1", "C) 1", "D) > 1"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! الضغط الداخلي π_T = (∂U/∂V)_T ينشأ عن قوى التجاذب والتنافر بين الجزيئات، وبما أن هذه القوى منعدمة في الغاز المثالي فإن الضغط الداخلي يساوي 0.",
+        whyWrong: "خطأ! في الغاز المثالي لا توجد قوى تجاذب أو تنافر بين الجزيئات، لذا لا تتغير طاقته الداخلية بتغير الحجم عند ثبات الحرارة، ويكون الضغط الداخلي = 0. الإجابة الصحيحة هي (A)."
+      },
+      {
+        id: "e3_q8",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "8- If the gas expands against vacuum:",
+        options: ["A) dv = 0", "B) dw and P_ex = 0", "C) dw ≠ 0", "D) ΔP = 0"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! التمدد في الفراغ (Free expansion) يعني أن الضغط الخارجي الواقع على الغاز P_ex = 0، وبما أن w = -P_ex ΔV فإن الشغل dw = 0 أيضاً.",
+        whyWrong: "خطأ! الفراغ يعني انعدام الضغط الخارجي (P_ex = 0)، وبالتالي الشغل المبذول dw = -P_ex dV يساوي صفراً أيضاً. الإجابة الصحيحة هي (B)."
+      },
+      {
+        id: "e3_q9",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "9- Joule-Thomson effect is based on:",
+        options: ["A) Sudden expansion of gas", "B) Sudden compression of the gas", "C) Heating of gas", "D) Cooling of gas"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! تأثير جول-طومسون يعتمد على التمدد الفجائي (الخنق Throttling) للغاز من منطقة ضغط مرتفع إلى منطقة ضغط منخفض عبر صمام أو سدادة مسامية في نظام معزول.",
+        whyWrong: "خطأ! ظاهرة جول-طومسون تحدث نتيجة التمدد الفجائي للغاز (Sudden expansion) من ضغط عالٍ لضغط منخفض دون تبادل حراري. الإجابة الصحيحة هي (A)."
+      },
+      {
+        id: "e3_q10",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "10- The first law of thermodynamics can be given as:",
+        options: [
+          "A) for any spontaneous process the entropy of the universe increases",
+          "B) for any spontaneous process the entropy of the universe decreases",
+          "C) the energy of the universe decreases",
+          "D) the energy of the universe is constant"
+        ],
+        correctIndex: 3,
+        whyCorrect: "صحيح! نص القانون الأول للديناميكا الحرارية (قانون بقاء الطاقة) هو أن طاقة الكون الكلية ثابتة (The energy of the universe is constant)، أما زيادة الإنتروبيا فتخص القانون الثاني.",
+        whyWrong: "خطأ! الخيار (A) هو القانون الثاني للديناميكا الحرارية، بينما القانون الأول ينص على حفظ الطاقة وأن طاقة الكون ثابتة. الإجابة الصحيحة هي (D)."
+      }
+    ]
+  },
+  {
+    id: "exam4",
+    title: "4) Midterm 24-25 (كفاءة كارنو والإنتروبيا)",
+    subtitle: "مسائل حسابية واختياري على دورة كارنو وحسابات ΔS للكون",
+    questions: [
+      {
+        id: "e4_q1",
+        section: "أسئلة مقالية / مسائل حسابية",
+        type: "essay",
+        text: "1. What is the efficiency of a Carnot engine operating with reservoir temperatures kept at 100 °C and -23 °C?",
+        reveals: [
+          {
+            label: "إظهار خطوات الحل والكفاءة (Efficiency η)",
+            ar: "نحوّل درجات الحرارة أولاً إلى الكلفن (K = °C + 273)، ثم نعوض في قانون كفاءة ماكينة كارنو.",
+            en: "T_high = 100 + 273 = 373 K\nT_low = -23 + 273 = 250 K\nη = 1 - (T_low / T_high) = 1 - (250 / 373) = 123 / 373 ≈ 0.3298 (or 32.98%)"
+          }
+        ]
+      },
+      {
+        id: "e4_q2",
+        section: "True or False",
+        type: "tf",
+        text: "2. The value of the entropy of the universe in case of a reversible process = 0 (T/F)?",
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! في أي عملية عكوسة (Reversible process) تكون ΔS_system = -ΔS_surroundings، وبالتالي يكون التغير الكلي في إنتروبيا الكون ΔS_universe = 0.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ في العمليات العكوسة يكون التغير الصافي لإنتروبيا الكون صفراً (ΔS_univ = 0)، بينما يكون أكبر من الصفر (> 0) في العمليات التلقائية غير العكوسة."
+      },
+      {
+        id: "e4_q3",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "3. Which of the following is the correct criteria for a spontaneous process?",
+        options: [
+          "a) ΔS_system - ΔS_surroundings > 0 only",
+          "b) ΔS_system + ΔS_surroundings > 0",
+          "c) ΔS_system > 0 only",
+          "d) ΔS_surroundings > 0 only"
+        ],
+        correctIndex: 1,
+        whyCorrect: "صحيح! طبقاً للقانون الثاني للديناميكا الحرارية، شرط تلقائية أي عملية هو أن يكون التغير الكلي في إنتروبيا الكون موجباً: ΔS_universe = ΔS_system + ΔS_surroundings > 0.",
+        whyWrong: "خطأ! التلقائية تعتمد على إنتروبيا الكون الكلية (مجموع النظام والوسط المحيط معاً) وليس النظام وحده. الإجابة الصحيحة هي (b) ΔS_system + ΔS_surroundings > 0."
+      },
+      {
+        id: "e4_q4",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "4. Which of the following is correct for the net entropy change in an irreversible process?",
+        options: ["a) It is positive", "b) It is negative", "c) It is zero", "d) All of the above"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! أي عملية غير عكوسة (تلقائية) يصاحبها دائماً زيادة صافية في إنتروبيا الكون (ΔS_net > 0)، أي قيمة موجبة.",
+        whyWrong: "خطأ! في العمليات غير العكوسة تزداد إنتروبيا الكون دائماً وتكون موجبة (It is positive). الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e4_q5",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "5. Water is heated on a stove. Which of the following temperature changes results in the greatest change in entropy?",
+        options: [
+          "a) From 10 °C to 20 °C",
+          "b) From 80 °C to 90 °C",
+          "c) From 45 °C to 55 °C",
+          "d) All have the same entropy change"
+        ],
+        correctIndex: 0,
+        whyCorrect: "ممتاز! لأن ΔS = m c ln(T2 / T1) ≈ q / T_avg. في جميع الخيارات ΔT = 10°، لكن النسبة (293/283) عند درجات الحرارة المنخفضة (من 10 إلى 20 °C) هي الأكبر لأن المقام T أقل ما يمكن.",
+        whyWrong: "خطأ! التغير في الإنتروبيا يعتمد على النسبة ln(T2/T1) وليس الفرق فقط؛ كلما كانت درجة الحرارة الابتدائية أقل كان التغير في الإنتروبيا أكبر لنفس الـ 10 درجات. الإجابة الصحيحة هي (a) From 10 °C to 20 °C."
+      },
+      {
+        id: "e4_q6",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "6. A Carnot engine operates between reservoirs at 400 °C and 30 °C. The efficiency of the engine is ...... and if the engine does 5 J of work per cycle, the heat per cycle it absorbs from the high-temperature reservoir is ......",
+        options: [
+          "a) 9.25 and 0.54 J",
+          "b) 12.3 and 0.4 J",
+          "c) 0.4 and 500 J",
+          "d) 0.55 and 9.1 J"
+        ],
+        correctIndex: 3,
+        whyCorrect: "حساب دقيق! T_H = 400 + 273 = 673 K، و T_C = 30 + 273 = 303 K. الكفاءة η = 1 - (303/673) = 0.55. والحرارة الممتصة Q_H = W / η = 5 / 0.55 = 9.1 J.",
+        whyWrong: "خطأ! نحول للكلفن: T_H = 673 K و T_C = 303 K. الكفاءة η = 1 - (303/673) = 0.55، ثم Q_H = W / η = 5 / 0.55 = 9.09 ≈ 9.1 J. الإجابة الصحيحة هي (d)."
+      },
+      {
+        id: "e4_q7",
+        section: "Choose the correct answer",
+        type: "mcq",
+        text: "7. Heat flows from a steel object of mass 4 kg whose temperature is 400 K to an identical object at 300 K. Assuming that the objects are thermally isolated from the environment, the net entropy change of the universe after thermal equilibrium (350 K) has been reached is: (specific heat capacity of steel = 450 J/kg·K)",
+        options: ["a) 23.34 J/K", "b) 37.11 J/K", "c) 30 J/K", "d) 102 cal"],
+        correctIndex: 1,
+        whyCorrect: "عاش! ΔS_univ = ΔS_hot + ΔS_cold = m·c·ln(350/400) + m·c·ln(350/300) = 4 × 450 × [ln(0.875) + ln(1.1667)] = 1800 × [-0.13353 + 0.15415] = 1800 × 0.02062 = 37.11 J/K.",
+        whyWrong: "خطأ! نجمع التغير في إنتروبيا الجسم الساخن والبارد: ΔS = m·c·[ln(350/400) + ln(350/300)] = 4 × 450 × (-0.13353 + 0.15415) = 37.11 J/K. الإجابة الصحيحة هي (b)."
+      }
+    ]
+  },
+  {
+    id: "exam5",
+    title: "5) Midterm Helwan 22/23 (د. أحمد توني)",
+    subtitle: "14 سؤال اختيار من متعدد شامل (القانون الأول، السعة الحرارية، وقانون هس)",
+    questions: [
+      {
+        id: "e5_q1",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "1. The absorbed and liberated heat (q_v) at constant volume equals:",
+        options: ["a) dU + PdV", "b) -PdV", "c) dU", "d) W"],
+        correctIndex: 2,
+        whyCorrect: "صحيح! من القانون الأول dU = dq + dw = dq - PdV، وعند ثبوت الحجم (dV = 0) ينعدم الشغل ويصبح q_v = dU.",
+        whyWrong: "خطأ! عند ثبوت الحجم يكون التغير في الحجم dV = 0 وبالتالي الشغل يساوي صفراً، فتذهب كل الحرارة لتغيير الطاقة الداخلية (q_v = dU). الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e5_q2",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "2. Which of the following is considered as a state function?",
+        options: ["a) dU", "b) PdV", "c) W", "d) q"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! الطاقة الداخلية (U) دالة حالة تعتمد على الحالة الابتدائية والنهائية فقط، بينما الشغل (W = -PdV) والحرارة (q) دوال مسار.",
+        whyWrong: "خطأ! PdV هو الشغل، وكل من W و q دوال مسار، أما الطاقة الداخلية dU فهي دالة حالة. الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e5_q3",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "3. If the gas expanded, the sign of the work is:",
+        options: ["a) Positive", "b) Negative"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! طبقاً لاتفاقية الإشارات الكيميائية (IUPAC): w = -P_ex ΔV، وعند التمدد يكون ΔV موجباً فتكون إشارة الشغل سالبة (النظام يبذل شغلاً على المحيط ويفقد طاقة).",
+        whyWrong: "خطأ! في الكيمياء الفيزيائية w = -P_ex ΔV؛ عندما يتمدد الغاز يزداد حجمه (ΔV > 0) فيفقد طاقة على هيئة شغل وتكون إشارته سالبة (Negative). الإجابة الصحيحة هي (b)."
+      },
+      {
+        id: "e5_q4",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "4. If a system absorbs an amount of heat at constant volume, so based on the thermodynamic laws it is found that:",
+        options: ["a) q = w", "b) q_v = ΔU", "c) -W = ΔU", "d) q_v = ΔH"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! الحرارة الممتصة عند ثبوت الحجم تساوي التغير في الطاقة الداخلية (q_v = ΔU).",
+        whyWrong: "خطأ! ثبوت الحجم يعني w = 0، ومن القانون الأول ΔU = q + w تصبح q_v = ΔU. الإجابة الصحيحة هي (b)."
+      },
+      {
+        id: "e5_q5",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "5. In one of the following reactions, ΔU = ΔH:",
+        options: [
+          "a) 2O₂(g) + 2SO₂(g) ⇌ 2SO₃(g)",
+          "b) 3H₂(g) + N₂(g) ⇌ 2NH₃(g)",
+          "c) 2H₂(g) + O₂(g) ⇌ 2H₂O(g)",
+          "d) H₂(g) + Cl₂(g) ⇌ 2HCl(g)"
+        ],
+        correctIndex: 3,
+        whyCorrect: "ممتاز! بما أن ΔH = ΔU + Δn_g RT، فإن ΔH = ΔU عندما يكون Δn_g = 0. في التفاعل (d): مولات النواتج الغازية = 2 ومولات المتفاعلات الغازية = 1 + 1 = 2، إذن Δn_g = 2 - 2 = 0.",
+        whyWrong: "خطأ! يتساوى ΔU مع ΔH عندما يكون عدد مولات الغازات في النواتج مساوياً لعددها في المتفاعلات (Δn_g = 0). في المعادلة (d): 2 مول نواتج - (1+1) مول متفاعلات = 0. الإجابة الصحيحة هي (d)."
+      },
+      {
+        id: "e5_q6",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "6. An equilibrium gas system exerts a work of 150 J on the surrounding, if its temperature does not change, the change in its internal energy equals ...... J",
+        options: ["a) 300", "b) 0", "c) +150", "d) -150"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! مفتاح الحل في جملة 'if its temperature does not change' أي أن العملية أيزوثيرمية (ΔT = 0)، وللغاز المثالي الطاقة الداخلية تعتمد على الحرارة فقط فتكون ΔU = 0.",
+        whyWrong: "خطأ! خدعة السؤال في رقم 150 J؛ طالما أن درجة الحرارة لم تتغير (ΔT = 0) فالتغير في الطاقة الداخلية للغاز المثالي يساوي صفراً دائماً (ΔU = 0). الإجابة الصحيحة هي (b)."
+      },
+      {
+        id: "e5_q7",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "7. The relationship between molar heat capacity at constant volume and that at constant pressure can be represented as follows:",
+        options: ["a) Cp + Cv = R", "b) Cv - Cp = R", "c) Cp - R = Cv", "d) Cv - R = Cp"],
+        correctIndex: 2,
+        whyCorrect: "صحيح! العلاقة الأساسية هي Cp - Cv = R، وبإعادة ترتيبها نحصل على Cp - R = Cv.",
+        whyWrong: "خطأ! نعلم أن Cp - Cv = R (حيث Cp دائماً أكبر من Cv بمقدار R)، وبنقل Cv و R نحصل على Cp - R = Cv. الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e5_q8",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "8. During expansion for gas expansions (adiabatic), the internal energy of the system will:",
+        options: ["a) Increase", "b) Decrease", "c) Does not change", "d) Equal zero"],
+        correctIndex: 1,
+        whyCorrect: "صحيح! أثناء تمدد الغاز يبذل الغاز شغلاً على المحيط الخارجي، مما يقلل من طاقته الداخلية (Decrease).",
+        whyWrong: "خطأ! عندما يتمدد الغاز فإنه يستهلك جزءاً من طاقته ليدفع المكبس ويبذل شغلاً، فتقل طاقته الداخلية (Decrease). الإجابة الصحيحة هي (b)."
+      },
+      {
+        id: "e5_q9",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "9. The value of ΔH for the following reaction that takes place at 25 °C:\n2CO(g) + O₂(g) → 2CO₂(g)\nKnowing that ΔU = 454.678 Cal and R = 1.987 Cal/mol·K:",
+        options: ["a) 97.708", "b) 1046.904", "c) -97.708", "d) -137.448"],
+        correctIndex: 3,
+        whyCorrect: "حساب دقيق (ملحوظة: الخيار d أُضيف لتصحيح خطأ مطبعي في ورقة الامتحان الأصلية)! هنا Δn_g = 2 - (2 + 1) = -1، و T = 298 K. إذن ΔH = ΔU + Δn_g·R·T = 454.678 + (-1)(1.987)(298) = 454.678 - 592.126 = -137.448 Cal.",
+        whyWrong: "خطأ! نحسب Δn_g = 2 - 3 = -1، و T = 25 + 273 = 298 K. بالتعويض في ΔH = ΔU + Δn_g RT = 454.678 - (1 × 1.987 × 298) = 454.678 - 592.126 = -137.448 Cal (الخيار d)."
+      },
+      {
+        id: "e5_q10",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "10. A system suffers an increase in internal energy of 80 J and at the same time it has done a work of 50 J. What is the heat change of the system?",
+        options: ["a) +130", "b) +30", "c) -130", "d) -30"],
+        correctIndex: 0,
+        whyCorrect: "صحيح! ΔU = +80 J، والنظام بذل شغلاً (done a work) إذن w = -50 J. من القانون الأول: ΔU = q + w ⇒ 80 = q + (-50) ⇒ q = +130 J.",
+        whyWrong: "خطأ! انتبه للإشارات: النظام بذل شغلاً فـ w = -50 J، وزادت طاقته الداخلية فـ ΔU = +80 J. إذن q = ΔU - w = 80 - (-50) = +130 J. الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e5_q11",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "11. Which statement is not correct?",
+        options: [
+          "a) At constant pressure ΔH = ΔU + PΔV",
+          "b) At constant volume ΔU = Cv dT",
+          "c) For endothermic process ΔH = -ve value",
+          "d) If the work done by the system is greater than the heat absorbed by the system, ΔU is negative"
+        ],
+        correctIndex: 2,
+        whyCorrect: "صحيح! العبارة غير الصحيحة هي (c)؛ لأن التفاعل الماص للحرارة (Endothermic process) يمتص حرارة فتكون قيمة ΔH موجبة (+ve) وليست سالبة (-ve).",
+        whyWrong: "خطأ! العبارة الخاطئة علمياً هي (c) لأن العملية الماصة للحرارة (Endothermic) تكون فيها ΔH موجبة (+ve)، أما السالبة فهي للطاردة للحرارة (Exothermic). الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e5_q12",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "12. The molar heat capacity of water is 75.3 J/mol·°C. What is the enthalpy change when 10 g of water is heated from 285 to 300 K?",
+        options: ["a) 6.27 kJ", "b) 627 kJ", "c) 627 J", "d) 2.79 J"],
+        correctIndex: 2,
+        whyCorrect: "حساب ممتاز! عدد المولات n = 10 g / 18 g/mol = 0.5556 mol، و ΔT = 300 - 285 = 15 K. إذن ΔH = n · Cp · ΔT = (10/18) × 75.3 × 15 = 627.5 J ≈ 627 J.",
+        whyWrong: "خطأ! لا تنسَ تحويل الـ 10 جرام إلى مولات بقسمتها على 18 (الكتلة المولية للماء): ΔH = (10/18) × 75.3 × (300 - 285) = 627.5 J ≈ 627 J. الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e5_q13",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "13. The Heat of enthalpy for the hydrolysis of Urea to give carbon dioxide and ammonia in aqueous solution:\nH₂NCONH₂ + H₂O → CO₂ + 2NH₃\nFrom: ΔHf(Urea) = -317.77, ΔHf(H₂O) = -285.85, ΔHf(CO₂) = -413.8, ΔHf(2NH₃) = -161.42 kJ/mol:",
+        options: ["a) -28.32", "b) +28.32", "c) +219.23", "d) -219.23"],
+        correctIndex: 1,
+        whyCorrect: "عاش! ΔH_rxn = ΣΔHf(products) - ΣΔHf(reactants) = [-413.8 + (-161.42)] - [-317.77 + (-285.85)] = -575.22 - (-603.62) = +28.4 ≈ +28.32 kJ/mol.",
+        whyWrong: "خطأ! نطرح مجموع تكوين المتفاعلات من النواتج: [-413.8 - 161.42] - [-317.77 - 285.85] = -575.22 + 603.62 = +28.4 ≈ +28.32 kJ/mol. الإجابة الصحيحة هي (b)."
+      },
+      {
+        id: "e5_q14",
+        section: "A. Choose one of the most correct answer",
+        type: "mcq",
+        text: "14. Suppose an ideal gas is changed isothermally from one position to another. The internal energy change of the gas during this process will be:",
+        options: ["a) ΔU = q", "b) ΔU < 0", "c) ΔU > 0", "d) ΔU = 0"],
+        correctIndex: 3,
+        whyCorrect: "صحيح! بما أن الغاز مثالي والعملية أيزوثيرمية (ثابتة الحرارة)، فإن ΔU = 0.",
+        whyWrong: "خطأ! التغير الأيزوثيرمي للغاز المثالي يعني ΔT = 0 وبالتالي ΔU = 0. الإجابة الصحيحة هي (d)."
+      }
+    ]
+  },
+  {
+    id: "exam6",
+    title: "6) Chem 2105 - Applied Chemistry Group B (د. أحمد توني)",
+    subtitle: "6 أسئلة اختيار من متعدد + 3 أسئلة مقالية ومسائل (تمدد أديباتي، ΔH و ΔU، وانضغاط أيزوثيرمي)",
+    questions: [
+      {
+        id: "e6_q1",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "1. Work done by an expanding gas under adiabatic condition results in:",
+        options: [
+          "a) No change in temperature",
+          "b) Temperature increase",
+          "c) Temperature decrease",
+          "d) Temperature first increase then decrease"
+        ],
+        correctIndex: 2,
+        whyCorrect: "صحيح! في العملية الأديباتية لا يوجد تبادل حراري مع الوسط (q = 0)، وعندما يتمدد الغاز يبذل شغلاً على حساب طاقته الداخلية فتقل درجة حرارته (Temperature decrease).",
+        whyWrong: "خطأ! أثناء التمدد الأديباتي يبذل الغاز شغلاً فيفقد من طاقته الداخلية وتنخفض درجة حرارته (Temperature decrease). الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e6_q2",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "2. A gas does work during adiabatic expansion. The source of mechanical energy so produced is the internal energy of the gas itself.",
+        options: ["a) True", "b) False"],
+        correctIndex: 0,
+        whyCorrect: "صحيح (True)! لأن q = 0 في العملية الأديباتية، فمن القانون الأول للديناميكا الحرارية (ΔU = q + w) فإن الشغل الميكانيكي المبذول يأتي مباشرة من نقص الطاقة الداخلية للغاز نفسه.",
+        whyWrong: "خطأ! العبارة صحيحة (True)؛ في غياب الحرارة المتبادلة (q = 0) يكون مصدر الشغل الميكانيكي هو الطاقة الداخلية للغاز نفسه."
+      },
+      {
+        id: "e6_q3",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "3. In an adiabatic change the system:",
+        options: [
+          "a) Exchange no heat with the surrounding",
+          "b) Takes heat from the surrounding",
+          "c) Heat taken from surrounding is exactly equal to heat rejected to surrounding",
+          "d) Given heat to surrounding"
+        ],
+        correctIndex: 0,
+        whyCorrect: "صحيح! التغير الأديباتي (Adiabatic) يعني عدم وجود تبادل حراري بين النظام والمحيط (q = 0).",
+        whyWrong: "خطأ! في العملية الأديباتية لا يتبادل النظام أي حرارة مع الوسط المحيط (Exchange no heat with the surrounding). الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e6_q4",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "4. Joule Thomson effect is based upon:",
+        options: [
+          "a) Sudden expansion of gases",
+          "b) Sudden compression of gases",
+          "c) Heating of gases",
+          "d) Cooling of gases"
+        ],
+        correctIndex: 0,
+        whyCorrect: "صحيح! يعتمد تأثير جول-طومسون على التمدد الفجائي للغاز من ضغط مرتفع إلى ضغط منخفض عبر حاجز أو صمام مسامي في نظام معزول حرارياً.",
+        whyWrong: "خطأ! ظاهرة جول-طومسون مبنية على التمدد الفجائي للغازات (Sudden expansion of gases). الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e6_q5",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "5. ΔH° for the following reaction at 298 K is -36.4 kJ:\n1/2 H₂(g) + 1/2 Br₂(l) ⇌ HBr(g)\nThe value of ΔU° at 298 K is: (R = 8.314 J/mol·K)",
+        options: ["a) -35.2 kJ", "b) +37.6 kJ", "c) +35.2 kJ", "d) -37.6 kJ"],
+        correctIndex: 3,
+        whyCorrect: "حساب ممتاز! انتبه أن Br₂ سائل (l) وليس غازاً؛ إذن Δn_g = 1 - 0.5 = +0.5 mol. وبما أن ΔH° = ΔU° + Δn_g RT فإن ΔU° = ΔH° - Δn_g RT = -36.4 - (0.5 × 8.314 × 298 / 1000) = -36.4 - 1.239 = -37.64 kJ ≈ -37.6 kJ.",
+        whyWrong: "خطأ! نحسب فرق مولات الغازات فقط: Δn_g = 1 - 0.5 = +0.5 mol (لأن البروم سائل). ثم ΔU° = ΔH° - Δn_g RT = -36.4 - (0.5 × 8.314 × 298 / 1000) = -37.64 kJ ≈ -37.6 kJ (الخيار d)."
+      },
+      {
+        id: "e6_q6",
+        section: "I. Select only one answer (Marks 12)",
+        type: "mcq",
+        text: "6. In an adiabatic process, no transfer of heat takes place between system and surroundings. Choose the correct option for free expansion of an ideal gas under adiabatic condition:",
+        options: [
+          "a) q = 0, ΔT = 0, w = 0",
+          "b) q ≠ 0, ΔT = 0, w = 0",
+          "c) q = 0, T = 0, w ≠ 0",
+          "d) q = 0, T ≠ 0, w = 0"
+        ],
+        correctIndex: 0,
+        whyCorrect: "صحيح! التمدد الحر في الفراغ يعني P_ex = 0 وبالتالي w = 0، وبما أنه أديباتي فـ q = 0، ومن القانون الأول ΔU = q + w = 0، وللغاز المثالي ثبات U يعني ثبات الحرارة (ΔT = 0).",
+        whyWrong: "خطأ! في التمدد الحر الأديباتي للغاز المثالي: q = 0 (أديباتي)، و w = 0 (تمدد ضد فراغ)، وبالتالي ΔU = 0 و ΔT = 0. الإجابة الصحيحة هي (a)."
+      },
+      {
+        id: "e6_q7",
+        section: "II. Answer the following (Marks 20)",
+        type: "essay",
+        text: "II.1. Prove that if P₂/P₁ = (V₁/V₂)^γ (or P₂/P₁ = V₁/V₂ in the book), then T₂/T₁ = (V₁/V₂)^(γ-1) (or V₁/V₂^(n-1)).",
+        reveals: [
+          {
+            label: "إظهار خطوات الإثبات الرياضي (Proof of T-V relation)",
+            ar: "نستخدم قانون الغاز المثالي (PV = nRT) للحالتين الابتدائية والنهائية ونقسم المعادلتين، ثم نعوض بعلاقة الضغط والحجم في العملية الأديباتية.",
+            en: "From ideal gas law: P₁V₁ = nRT₁  and  P₂V₂ = nRT₂\nDividing the two equations: (T₂ / T₁) = (P₂ / P₁) · (V₂ / V₁)\nFor an adiabatic reversible process: P₂ / P₁ = (V₁ / V₂)^γ\nSubstitute into T₂ / T₁:\nT₂ / T₁ = (V₁ / V₂)^γ · (V₂ / V₁) = (V₁ / V₂)^(γ - 1)\n(Note: in the exam sheet notation, if written as V₁/V₂^(n-1) or exponent γ-1, it comes directly from substituting P₂/P₁ into PV = nRT)."
+          }
+        ]
+      },
+      {
+        id: "e6_q8",
+        section: "II. Answer the following (Marks 20)",
+        type: "essay",
+        text: "II.2. Suppose we have 3 moles of an ideal polyatomic gas initially with a volume of 2 m³ and a temperature of 273 K. This gas is compressed isothermally to 1/2 its initial volume. How much heat must be added to the system during this compression? (R = 8.314 J·K⁻¹·mol⁻¹)",
+        reveals: [
+          {
+            label: "إظهار خطوات حل المسألة وحساب الحرارة (Isothermal Compression)",
+            ar: "في الانضغاط الأيزوثيرمي للغاز المثالي تبقى درجة الحرارة ثابتة (ΔT = 0) فتكون ΔU = 0، وبالتالي q = -w. عند الانضغاط إلى نصف الحجم (V₂ = 0.5 V₁) يبذل المحيط شغلاً على الغاز (w > 0) وتنطلق حرارة إلى الخارج (q سالبة).",
+            en: "n = 3 mol, T = 273 K, V₁ = 2 m³, V₂ = 1/2 V₁ = 1 m³\nFor isothermal process of ideal gas: ΔU = 0 ⇒ q = -w\nReversible work: w = -nRT ln(V₂ / V₁) = -3 × 8.314 × 273 × ln(1/2)\nw = -6809.17 × (-0.69315) ≈ +4719.8 J (+4.72 kJ)\nHeat added to system: q = -w ≈ -4719.8 J (-4.72 kJ)\n(Meaning 4.72 kJ of heat is released/removed from the system to maintain constant temperature.)"
+          }
+        ]
+      },
+      {
+        id: "e6_q9",
+        section: "II. Answer the following (Marks 20)",
+        type: "essay",
+        text: "II.3. Define the scientific meaning of reversible adiabatic process (in the book).",
+        reveals: [
+          {
+            label: "إظهار تعريف العملية الأديباتية العكوسة (Reversible Adiabatic Process)",
+            ar: "هي عملية ثيرموديناميكية تحدث دون أي تبادل حراري بين النظام والوسط المحيط (q = 0) وفي نفس الوقت تسير ببطء لامتناهي في سلسلة من حالات الاتزان بحيث يمكن عكسها في أي لحظة بتغيير طفيف جداً في الظروف (وتُعرف أيضاً بالعملية الأيزونتروبية Isentropic للغاز المثالي لأن ΔS = 0).",
+            en: "A reversible adiabatic process is a process carried out with no heat transfer between the system and surroundings (q = 0) while proceeding infinitesimally slowly through equilibrium states so it can be reversed at any point by an infinitesimal change in driving force (for an ideal gas, ΔS = 0, hence also isentropic)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "exam7",
+    title: "7) Thermodynamics Chem 2105 - Applied Chemistry A",
+    subtitle: "3 أسئلة اختياري + 4 أفرع مقالية ومسائل (تمدد في الفراغ، علاقة ΔH بـ ΔU، عكوسية، وقانون هس)",
+    questions: [
+      {
+        id: "e7_q1",
+        section: "Question one: Select only one answer (Marks 6)",
+        type: "mcq",
+        text: "1. Suppose an ideal gas is changed isothermally from one position to other. The internal energy of the gas during this process will be:",
+        options: ["a) ΔU = q", "b) ΔU > 0", "c) ΔU = 0", "d) ΔU < 0"],
+        correctIndex: 2,
+        whyCorrect: "صحيح! في التغير الأيزوثيرمي (ΔT = 0) للغاز المثالي، تعتمد الطاقة الداخلية على درجة الحرارة فقط فتكون ΔU = 0 (وبالتالي q = -w).",
+        whyWrong: "خطأ! الطاقة الداخلية للغاز المثالي دالة في درجة الحرارة فقط، ومع ثبات الحرارة (Isothermal) يكون ΔU = 0. الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e7_q2",
+        section: "Question one: Select only one answer (Marks 6)",
+        type: "mcq",
+        text: "2. Work done by an expanding gas under adiabatic condition results in:",
+        options: [
+          "a) No change in Temperature",
+          "b) Temperature increase",
+          "c) Temperature decrease",
+          "d) Temperature first increase then decrease"
+        ],
+        correctIndex: 2,
+        whyCorrect: "صحيح! تمدد الغاز أديباتياً مع بذل شغل يخفض من طاقته الداخلية فيؤدي إلى انخفاض درجة الحرارة (Temperature decrease).",
+        whyWrong: "خطأ! أثناء التمدد الأديباتي تنخفض درجة حرارة الغاز (Temperature decrease) لأن طاقته الداخلية تتحول إلى شغل. الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e7_q3",
+        section: "Question one: Select only one answer (Marks 6)",
+        type: "mcq",
+        text: "3. Which statement is incorrect?",
+        options: [
+          "a) At constant pressure, ΔH = ΔU + PΔV",
+          "b) Enthalpy is a state function",
+          "c) For an endothermic process, ΔH is negative",
+          "d) If the work done by the system is > than absorbed heat, ΔU is negative"
+        ],
+        correctIndex: 2,
+        whyCorrect: "صحيح! العبارة الخاطئة هي (c)؛ لأن التفاعل الماص للحرارة (Endothermic) تكون فيه ΔH موجبة (+ve) وليس سالبة.",
+        whyWrong: "خطأ! العبارة غير الصحيحة هي (c) لأن العملية الماصة للحرارة (Endothermic) يمتص فيها النظام حرارة فتكون ΔH موجبة. الإجابة الصحيحة هي (c)."
+      },
+      {
+        id: "e7_q4",
+        section: "Question Two: Marks 12 (أسئلة مقالية ومسائل)",
+        type: "essay",
+        text: "Question Two - A: Expansion of a gas in vacuum is called free expansion. Calculate the work done and the change in internal energy when 1 liter of ideal gas expands isothermally into vacuum until its total volume is 5 liter?",
+        reveals: [
+          {
+            label: "إظهار حساب الشغل والتغير في الطاقة الداخلية (A. Free Expansion)",
+            ar: "عند التمدد في الفراغ يكون الضغط الخارجي مساوياً للصفر (P_ex = 0) وبالتالي الشغل w = 0. وبما أن العملية أيزوثيرمية لغاز مثالي فإن ΔT = 0 وبالتالي ΔU = 0 (و q = 0 أيضاً).",
+            en: "External pressure P_ex = 0 (vacuum)\nWork done: w = -P_ex ΔV = 0 × (5 - 1) = 0 J\nIsothermal process of ideal gas (ΔT = 0) ⇒ ΔU = 0 J (and q = ΔU - w = 0 J)."
+          }
+        ]
+      },
+      {
+        id: "e7_q5",
+        section: "Question Two: Marks 12 (أسئلة مقالية ومسائل)",
+        type: "essay",
+        text: "Question Two - B: State the relationship between ΔH and ΔU for the following reaction:\nNH₃(g) + O₂(g) → N₂(g) + H₂O(g)",
+        reveals: [
+          {
+            label: "إظهار وزن المعادلة والعلاقة بين ΔH و ΔU (B. Relation between ΔH and ΔU)",
+            ar: "أولاً نزن المعادلة الكيميائية الغازية، ثم نحسب Δn_g = مولات النواتج الغازية - مولات المتفاعلات الغازية. بما أن Δn_g = +1 > 0 فإن ΔH أكبر من ΔU بمقدار RT.",
+            en: "Balanced equation: 4 NH₃(g) + 3 O₂(g) ⇌ 2 N₂(g) + 6 H₂O(g)\nΔn_g = (2 + 6) - (4 + 3) = 8 - 7 = +1 mol\nSince ΔH = ΔU + Δn_g RT ⇒ ΔH = ΔU + RT  (therefore ΔH > ΔU)."
+          }
+        ]
+      },
+      {
+        id: "e7_q6",
+        section: "Question Two: Marks 12 (أسئلة مقالية ومسائل)",
+        type: "essay",
+        text: "Question Two - C: Explain clearly what is meant by a thermodynamically reversible process? Why is the reversible work done by a system the maximum work? (IN THE BOOK)",
+        reveals: [
+          {
+            label: "إظهار تعريف العملية العكوسة وسبب كون الشغل أقصى ما يمكن (C. Reversible Process & Max Work)",
+            ar: "العملية العكوسة هي عملية تسير ببطء لامتناهي عبر سلسلة من حالات الاتزان بحيث يمكن عكس اتجاهها بتغير متناهي الصغر في القوة الدافعة. وتكون قيمة الشغل المبذول بواسطة النظام فيها هي الأقصى لأن القوة الخارجية تقاوم النظام بأقصى قدر ممكن دون أن تغلبه وتوقفه.",
+            en: "A thermodynamically reversible process is one that occurs infinitesimally slowly through a continuous sequence of equilibrium states, such that an infinitesimal change in external conditions reverses the process.\nWork done by the system is maximum because the opposing pressure is kept infinitesimally less than the internal pressure at every step, preventing energy waste as heat/turbulence."
+          }
+        ]
+      },
+      {
+        id: "e7_q7",
+        section: "Question Two: Marks 12 (أسئلة مقالية ومسائل)",
+        type: "essay",
+        text: "Question Two - D: Bombardier beetles reaction:\nC₆H₄(OH)₂(aq) + H₂O₂(aq) → C₆H₄O₂(aq) + 2H₂O(l)\nGiven:\n(1) C₆H₄(OH)₂(aq) → C₆H₄O₂(aq) + H₂(g)   ΔH = +177.4 kJ/mol\n(2) H₂(g) + O₂(g) → H₂O₂(aq)                 ΔH = -191.2 kJ/mol\n(3) H₂(g) + 1/2 O₂(g) → H₂O(g)               ΔH = -241.8 kJ/mol\n(4) H₂O(g) → H₂O(l)                          ΔH = -43.8 kJ/mol",
+        reveals: [
+          {
+            label: "إظهار خطوات قانون هس وحساب ΔH للتفاعل الكلي (D. Hess's Law Calculation)",
+            ar: "نُبقي المعادلة (1) كما هي، ونعكس المعادلة (2) فتتغير إشارة ΔH إلى (+191.2)، ونضرب المعادلتين (3) و (4) في 2 للحصول على 2 مول من H₂O(l)، ثم نجمع المعادلات ونختصر الحدود المتشابهة.",
+            en: "1) Keep (1): C₆H₄(OH)₂(aq) → C₆H₄O₂(aq) + H₂(g)         ΔH₁ = +177.4 kJ/mol\n2) Reverse (2): H₂O₂(aq) → H₂(g) + O₂(g)                  ΔH₂ = +191.2 kJ/mol\n3) Multiply (3) by 2: 2H₂(g) + O₂(g) → 2H₂O(g)           ΔH₃ = 2(-241.8) = -483.6 kJ/mol\n4) Multiply (4) by 2: 2H₂O(g) → 2H₂O(l)                  ΔH₄ = 2(-43.8) = -87.6 kJ/mol\n\nSum (canceling H₂, O₂, and 2H₂O(g)):\nΔH_total = +177.4 + 191.2 - 483.6 - 87.6 = -202.6 kJ/mol"
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "thermo_exams_state_v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  activeTab: "exam1",
+  answers: {},
+  wrong1: [],
+  wrong1Attempt: {},
+  wrong2: [],
+  wrong2Attempt: {}
+};
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getAllQuestionsMap() {
+  const map = {};
+  EXAMS.forEach(ex => {
+    ex.questions.forEach(q => {
+      map[q.id] = { ...q, examTitle: ex.title };
+    });
+  });
+  return map;
+}
+
+function handleMainAnswer(qId, optIdx) {
+  if (state.answers[qId]) return;
+  const q = getAllQuestionsMap()[qId];
+  const isCorrect = optIdx === q.correctIndex;
+  state.answers[qId] = { selected: optIdx, isCorrect };
+
+  if (!isCorrect) {
+    if (!state.wrong1.includes(qId)) {
+      state.wrong1.push(qId);
+    }
+    delete state.wrong1Attempt[qId];
+  }
+  saveState();
+  render();
+}
+
+function handleWrong1Answer(qId, optIdx) {
+  if (state.wrong1Attempt[qId]) return;
+  const q = getAllQuestionsMap()[qId];
+  const isCorrect = optIdx === q.correctIndex;
+  state.wrong1Attempt[qId] = { selected: optIdx, isCorrect };
+
+  if (!isCorrect) {
+    if (!state.wrong2.includes(qId)) {
+      state.wrong2.push(qId);
+    }
+    delete state.wrong2Attempt[qId];
+  }
+  saveState();
+  render();
+}
+
+function handleWrong2Answer(qId, optIdx) {
+  if (state.wrong2Attempt[qId]) return;
+  const q = getAllQuestionsMap()[qId];
+  const isCorrect = optIdx === q.correctIndex;
+  state.wrong2Attempt[qId] = { selected: optIdx, isCorrect };
+  saveState();
+  render();
+}
+
+function resetExam(examId) {
+  const exam = EXAMS.find(e => e.id === examId);
+  if (!exam) return;
+  exam.questions.forEach(q => {
+    delete state.answers[q.id];
+  });
+  saveState();
+  render();
+}
+
+function retryWrong1List() {
+  state.wrong1Attempt = {};
+  saveState();
+  render();
+}
+
+function retryWrong2List() {
+  state.wrong2Attempt = {};
+  saveState();
+  render();
+}
+
+function clearResolvedFromWrong1() {
+  state.wrong1 = state.wrong1.filter(id => !(state.wrong1Attempt[id] && state.wrong1Attempt[id].isCorrect));
+  saveState();
+  render();
+}
+
+function clearResolvedFromWrong2() {
+  state.wrong2 = state.wrong2.filter(id => !(state.wrong2Attempt[id] && state.wrong2Attempt[id].isCorrect));
+  saveState();
+  render();
+}
+
+function toggleReveal(btn, panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  const isShown = panel.classList.toggle("show");
+  btn.classList.toggle("opened", isShown);
+}
+
+function renderQuestionCard(q, mode, attemptObj, onSelectFnName) {
+  const isSolved = !!attemptObj;
+  let cardClass = "q-card";
+  if (isSolved) {
+    cardClass += attemptObj.isCorrect ? " solved-correct" : " solved-wrong";
+  }
+
+  let optionsHtml = "";
+  if (q.type === "mcq" || q.type === "tf") {
+    const opts = q.type === "tf" ? ["True (صح)", "False (خطأ)"] : q.options;
+    optionsHtml = `<div class="options-grid">` + opts.map((opt, idx) => {
+      let btnClass = "opt-btn";
+      let icon = "";
+      if (isSolved) {
+        if (idx === q.correctIndex) {
+          btnClass += " correct";
+          icon = "✅ ";
+        } else if (idx === attemptObj.selected && !attemptObj.isCorrect) {
+          btnClass += " wrong";
+          icon = "❌ ";
+        }
+      }
+      return `<button class="${btnClass}" ${isSolved ? "disabled" : ""} onclick="${onSelectFnName}('${q.id}', ${idx})">${icon}${opt}</button>`;
+    }).join("") + `</div>`;
+  } else if (q.type === "essay") {
+    optionsHtml = `<div class="essay-actions">` + q.reveals.map((rev, rIdx) => {
+      const pid = `panel_${mode}_${q.id}_${rIdx}`;
+      return `<button class="reveal-btn" onclick="toggleReveal(this, '${pid}')">👁️ ${rev.label}</button>`;
+    }).join("") + `</div>` + q.reveals.map((rev, rIdx) => {
+      const pid = `panel_${mode}_${q.id}_${rIdx}`;
+      return `
+        <div class="essay-panel" id="${pid}">
+          <div><strong>الشرح:</strong> ${rev.ar}</div>
+          <div class="en-math">${rev.en}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  let feedbackHtml = "";
+  if (isSolved && (q.type === "mcq" || q.type === "tf")) {
+    const correctLabel = q.type === "tf" ? (q.correctIndex === 0 ? "True (صح)" : "False (خطأ)") : q.options[q.correctIndex];
+    if (attemptObj.isCorrect) {
+      feedbackHtml = `
+        <div class="feedback-box ok">
+          <span class="feedback-title">✅ إجابة صحيحة! ليه صح؟</span>
+          ${q.whyCorrect}
+        </div>
+      `;
+    } else {
+      feedbackHtml = `
+        <div class="feedback-box bad">
+          <span class="feedback-title">❌ إجابة خاطئة! ليه غلط وايه الصح؟</span>
+          <div>${q.whyWrong}</div>
+          <div style="margin-top:6px; font-weight:700; color:#86efac;">✔ الإجابة الصحيحة هي: <span class="ltr-inline">${correctLabel}</span></div>
+        </div>
+      `;
+    }
+  }
+
+  const sourceBadge = mode !== "main" ? `<span class="q-tag">المصدر: ${q.examTitle}</span>` : `<span class="q-tag">${q.type === "essay" ? "مقالي / خطوات" : q.type === "tf" ? "صح أم خطأ" : "اختيار من متعدد"}</span>`;
+
+  return `
+    <div class="${cardClass}">
+      <div class="q-meta">
+        ${sourceBadge}
+        ${isSolved ? (attemptObj.isCorrect ? '<span style="color:#86efac;font-weight:700;">✔ تم الحل صح</span>' : '<span style="color:#fca5a5;font-weight:700;">✖ تم الحل خطأ</span>') : ''}
+      </div>
+      <div class="q-text">${q.text}</div>
+      ${optionsHtml}
+      ${feedbackHtml}
+    </div>
+  `;
+}
+
+function render() {
+  const qMap = getAllQuestionsMap();
+  const totalInteractive = Object.values(qMap).filter(q => q.type !== "essay").length;
+  const solvedCount = Object.keys(state.answers).length;
+  const correctCount = Object.values(state.answers).filter(a => a.isCorrect).length;
+
+  document.getElementById("statsBar").innerHTML = `
+    <div class="stat-pill">تم حل: <strong>${solvedCount} / ${totalInteractive}</strong></div>
+    <div class="stat-pill">إجابات صحيحة: <strong style="color:#86efac">${correctCount}</strong></div>
+    <div class="stat-pill">الأسئلة الخطأ: <strong style="color:#fca5a5">${state.wrong1.length}</strong></div>
+    ${state.wrong2.length > 0 ? `<div class="stat-pill">خطأ مرة أخرى: <strong style="color:#d8b4fe">${state.wrong2.length}</strong></div>` : ""}
+  `;
+
+  let tabsHtml = EXAMS.map(ex => {
+    const active = state.activeTab === ex.id ? "active" : "";
+    const exInteractive = ex.questions.filter(q => q.type !== "essay");
+    const exDone = exInteractive.filter(q => state.answers[q.id]).length;
+    return `<button class="tab-btn ${active}" onclick="switchTab('${ex.id}')">${ex.title} <span class="badge">${exDone}/${exInteractive.length}</span></button>`;
+  }).join("");
+
+  if (state.wrong1.length > 0 || state.activeTab === "wrong1") {
+    const active = state.activeTab === "wrong1" ? "active" : "";
+    tabsHtml += `<button class="tab-btn wrong-tab ${active}" onclick="switchTab('wrong1')">⚠️ الأسئلة المجاب خطأ <span class="badge">${state.wrong1.length}</span></button>`;
+  }
+
+  if (state.wrong2.length > 0 || state.activeTab === "wrong2") {
+    const active = state.activeTab === "wrong2" ? "active" : "";
+    tabsHtml += `<button class="tab-btn wrong2-tab ${active}" onclick="switchTab('wrong2')">🔥 الأسئلة التي تم حلها خطأ مرة أخرى <span class="badge">${state.wrong2.length}</span></button>`;
+  }
+
+  document.getElementById("tabsBar").innerHTML = tabsHtml;
+
+  const main = document.getElementById("mainContent");
+
+  if (state.activeTab === "wrong1") {
+    if (state.wrong1.length === 0) {
+      main.innerHTML = `<div class="empty-state">🎉 لا توجد أسئلة مجاب عنها خطأ حالياً! كل إجاباتك ممتازة.</div>`;
+      return;
+    }
+    let html = `
+      <div class="exam-header" style="border-color: rgba(239, 68, 68, 0.5);">
+        <div>
+          <h2 style="color:#fca5a5;">⚠️ خانة الأسئلة المجاب خطأ (مراجعة الأخطاء)</h2>
+          <p>حل الأسئلة دي تاني هنا — ولو غلطت في أي سؤال منهم مرة تانية هيظهر لك في خانة "الأسئلة التي تم حلها خطأ مرة أخرى"!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="reset-btn" style="border-color:#22c55e; color:#86efac; background:rgba(34,197,94,0.15);" onclick="clearResolvedFromWrong1()">🧹 مسح اللي حليته صح</button>
+          <button class="reset-btn" onclick="retryWrong1List()">🔄 إعادة محاولة القائمة</button>
+        </div>
+      </div>
+    `;
+    state.wrong1.forEach(qId => {
+      const q = qMap[qId];
+      if (q) {
+        html += renderQuestionCard(q, "wrong1", state.wrong1Attempt[qId], "handleWrong1Answer");
+      }
+    });
+    main.innerHTML = html;
+    return;
+  }
+
+  if (state.activeTab === "wrong2") {
+    if (state.wrong2.length === 0) {
+      main.innerHTML = `<div class="empty-state">👏 ممتاز! لا توجد أسئلة أخطأت فيها مرة أخرى.</div>`;
+      return;
+    }
+    let html = `
+      <div class="exam-header" style="border-color: rgba(168, 85, 247, 0.5);">
+        <div>
+          <h2 style="color:#d8b4fe;">🔥 الأسئلة التي تم حلها خطأ مرة أخرى</h2>
+          <p>دي الأسئلة اللي اتكرر فيها الخطأ مرتين — ركز في التفسير وحلها صح عشان تثبت في دماغك!</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="reset-btn" style="border-color:#22c55e; color:#86efac; background:rgba(34,197,94,0.15);" onclick="clearResolvedFromWrong2()">🧹 مسح اللي حليته صح</button>
+          <button class="reset-btn" onclick="retryWrong2List()">🔄 إعادة محاولة القائمة</button>
+        </div>
+      </div>
+    `;
+    state.wrong2.forEach(qId => {
+      const q = qMap[qId];
+      if (q) {
+        html += renderQuestionCard(q, "wrong2", state.wrong2Attempt[qId], "handleWrong2Answer");
+      }
+    });
+    main.innerHTML = html;
+    return;
+  }
+
+  const exam = EXAMS.find(e => e.id === state.activeTab) || EXAMS[0];
+  let html = `
+    <div class="exam-header">
+      <div>
+        <h2>${exam.title}</h2>
+        <p>${exam.subtitle}</p>
+      </div>
+      <button class="reset-btn" onclick="resetExam('${exam.id}')">🔄 إعادة هذا الامتحان</button>
+    </div>
+  `;
+
+  let currentSec = "";
+  exam.questions.forEach(q => {
+    if (q.section && q.section !== currentSec) {
+      currentSec = q.section;
+      html += `<div class="section-title">${currentSec}</div>`;
+    }
+    html += renderQuestionCard(q, "main", state.answers[q.id], "handleMainAnswer");
+  });
+
+  main.innerHTML = html;
+}
+
+function switchTab(tabId) {
+  state.activeTab = tabId;
+  saveState();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
